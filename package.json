@@ -5,11 +5,11 @@
   "private": true,
   "directories": {
     "doc": "docs",
-    "test": "test"
+    "test": "tests"
   },
   "scripts": {
     "build": "node scripts/build-extension.mjs",
-    "check": "node --test tests/package.test.mjs"
+    "check": "node --test tests/package.test.mjs tests/output.test.mjs"
   },
   "keywords": [],
   "author": "",
