@@ -10,6 +10,6 @@ Use Node.js 24. Run `npm ci --ignore-scripts`, then `npm run build`. Open `chrom
 
 The extension reads the active page when you start an export. It requests linked pages and images as part of the chosen export. Chrome may use the active session to fetch them. Exports are written locally; use the extension only for pages you are authorized to save.
 
-Run the focused packaging check with `node --test tests/package.test.mjs`.
+Run the focused checks with `npm run check`: `tests/package.test.mjs` checks the manifest and its files, and `tests/output.test.mjs` checks Markdown output and the combined-export summary on synthetic input.
 
 [Current status](docs/HANDOFF.md)

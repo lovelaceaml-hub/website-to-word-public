@@ -277,11 +277,14 @@ async function runCreate(items, opts, scan) {
       });
       const stem = `${sanitize(built.title || scan.pageTitle || "Saved pages")} - ${today()}`;
       for (const f of built.files) await downloadBuilt(f.base64, f.ext, `${base}/${stem}.${f.ext}`);
+      // Pages that could not be read are left out of the combined file; list
+      // them in the summary too, or "Done" would read as if everything saved.
+      const unread = (built.failures || []).map((f) => ({ ok: false, title: f.title || f.url, detail: f.detail || "" }));
       chrome.runtime
         .sendMessage({
           type: "wtw-create-done",
           total,
-          results: results.concat([{ ok: true, title: `${stem} (${built.count} documents)`, detail: "" }]),
+          results: results.concat(unread, [{ ok: true, title: `${stem} (${built.count} documents)`, detail: "" }]),
           folder,
         })
         .catch(() => {});
@@ -363,7 +366,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     (async () => {
       const stored = (await chrome.storage.session.get("currentScan")).currentScan || currentScan;
       sendResponse({ ok: true });
-      runCreate(msg.items, msg.opts || { includeImages: msg.includeImages, formats: ["docx"], combine: false }, stored);
+      runCreate(msg.items, msg.opts || {}, stored);
     })();
     return true;
   }

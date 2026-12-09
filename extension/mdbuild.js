@@ -22,6 +22,12 @@
     return String(text || "").replace(/([\\`*\[\]])/g, "\\$1");
   }
 
+  // A link target with spaces or parentheses must be wrapped in <...>, or the
+  // first ")" ends the link early.
+  function dest(url) {
+    return /[\s()]/.test(url) ? `<${url}>` : url;
+  }
+
   function runsToMd(runs) {
     let out = "";
     for (const r of runs || []) {
@@ -31,11 +37,21 @@
       }
       const text = r.text || "";
       if (!text) continue;
-      let piece = esc(text);
+      // Markdown ignores "**bold **" (a space just inside the markers), so the
+      // run's edge spaces go outside the markers.
+      const escaped = esc(text);
+      const core = escaped.trim();
+      if (!core) {
+        out += escaped;
+        continue;
+      }
+      const lead = escaped.slice(0, escaped.indexOf(core));
+      const trail = escaped.slice(lead.length + core.length);
+      let piece = core;
       if (r.bold) piece = `**${piece}**`;
       if (r.italic) piece = `*${piece}*`;
-      if (r.href) piece = `[${piece}](${r.href})`;
-      out += piece;
+      if (r.href) piece = `[${piece}](${dest(r.href)})`;
+      out += lead + piece + trail;
     }
     return out.trim();
   }

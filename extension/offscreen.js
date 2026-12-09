@@ -211,11 +211,7 @@
   // One page -> one file per chosen format.
   async function buildDoc({ url, adapterId, includeImages, formats }) {
     const article = await fetchArticle(url, adapterId, includeImages, wantsPdf(formats));
-    return {
-      title: article.title,
-      files: await renderArticle(article, formats),
-      imageCount: Object.keys(article.images).length,
-    };
+    return { title: article.title, files: await renderArticle(article, formats) };
   }
 
   /*

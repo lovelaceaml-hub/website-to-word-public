@@ -16,7 +16,7 @@
 (function (root) {
   "use strict";
 
-  const MAX_IMG_WIDTH = 460; // points, keeps images inside A4 margins
+  const MAX_IMG_WIDTH = 460; // points, keeps images inside the Letter page margins
   const clean = (t) => (t || "").replace(/\s+/g, " ").trim();
 
   const STYLES = {
