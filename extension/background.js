@@ -366,7 +366,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     (async () => {
       const stored = (await chrome.storage.session.get("currentScan")).currentScan || currentScan;
       sendResponse({ ok: true });
-      runCreate(msg.items, msg.opts || { includeImages: msg.includeImages, formats: ["docx"], combine: false }, stored);
+      runCreate(msg.items, msg.opts || {}, stored);
     })();
     return true;
   }

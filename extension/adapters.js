@@ -166,7 +166,7 @@
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push({ url: url, title });
     }
-    // Pick the largest group (the article grid), needs at least 2 members.
+    // Pick the largest group (the article grid).
     let best = [];
     for (const arr of groups.values()) {
       if (arr.length > best.length) best = arr;
@@ -192,7 +192,6 @@
       id: "mediawiki",
       siteName: "Church of God Wiki",
       match: (url) => /(^|\.)churchofgod\.wiki$/i.test(hostOf(url)),
-      isListPage: (doc) => !!doc.querySelector("#mw-pages"),
       listLinks(doc, baseUrl) {
         const root = doc.querySelector("#mw-pages") || doc;
         const links = Array.from(root.querySelectorAll("a[href]"))
@@ -237,7 +236,6 @@
       id: "wordpress",
       siteName: "WATV",
       match: (url) => /^(www\.)?watv\.org$/i.test(hostOf(url)),
-      isListPage: (doc, url) => /\/category\//.test(url || "") || !!doc.querySelector(".posts, .post-list, article"),
       listLinks(doc, baseUrl) {
         // Each post card carries a clean title in `.post-title` (the surrounding
         // anchor's text also includes the excerpt, so read the heading instead).
@@ -278,8 +276,6 @@
       id: "watvcms",
       siteName: "WATV",
       match: (url) => /(happyhome|elohist)\.watv\.org$/i.test(hostOf(url)),
-      isListPage: (doc, url) =>
-        /\/(list|category)\b/i.test(url || "") || doc.querySelectorAll('a[href*="/view/"], a[href*="/content/"]').length > 1,
       listLinks(doc, baseUrl) {
         const links = Array.from(doc.querySelectorAll('a[href*="/view/"], a[href*="/content/"]'))
           .filter((a) => !/\/download\//.test(a.getAttribute("href") || "")) // skip binary downloads
@@ -301,7 +297,6 @@
       id: "webflow-claude",
       siteName: "Claude Resources",
       match: (url) => /(^|\.)claude\.com$/i.test(hostOf(url)) && /\/resources\//.test(pathOf(url)),
-      isListPage: (doc, url) => /\/resources\/(tutorials|use-cases|customers)\/?$/.test(url || ""),
       listLinks(doc, baseUrl) {
         // The card's clickable link often just says "Read use case"; the real
         // title lives in a sibling heading, so climb the card and look for one.
@@ -360,7 +355,6 @@
       id: "webcenter",
       siteName: "Novitas Solutions",
       match: (url) => /(^|\.)novitas-solutions\.com$/i.test(hostOf(url)),
-      isListPage: (doc) => !doc.querySelector(".web_normal, .web_bullet_1"),
       listLinks: (doc, baseUrl) => genericListLinks(doc, baseUrl),
       nextPage: () => null,
       titleSelector: "h1.web_header, h1, title",
@@ -397,7 +391,6 @@
     id: "generic",
     siteName: null, // derived from the page's host at run time
     match: () => true,
-    isListPage: () => true,
     listLinks: genericListLinks,
     nextPage: genericNextPage,
     titleSelector: "h1, title",

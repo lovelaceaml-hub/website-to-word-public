@@ -91,7 +91,7 @@
   }
 
   const BLOCK_HEADINGS = { h1: 1, h2: 2, h3: 3, h4: 4, h5: 4, h6: 4 };
-  const CONTAINERS = new Set(["div", "section", "article", "main", "figure", "figcaption", "dl", "dd", "dt", "center"]);
+  const CONTAINERS = new Set(["div", "section", "article", "main", "figcaption", "dl", "dd", "dt", "center"]);
 
   function walk(node, baseUrl, blocks, titleText) {
     for (const el of Array.from(node.children || [])) {
@@ -123,7 +123,7 @@
         const text = el.textContent.replace(/\s+$/g, "");
         if (text.trim()) blocks.push({ type: "code", text });
       } else if (tag === "img") {
-        for (const img of collectImages(el.parentElement === node ? wrap(el) : el, baseUrl)) blocks.push(img);
+        for (const img of collectImages(wrap(el), baseUrl)) blocks.push(img);
       } else if (tag === "table") {
         // Flatten a table into simple "cell — cell" paragraphs.
         for (const tr of Array.from(el.querySelectorAll("tr"))) {
